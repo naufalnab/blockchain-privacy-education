@@ -1,12 +1,12 @@
 const articles = [
-    {
-        id: "paradoks-kaca",
-        title: "Paradoks Kaca: Sisi Gelap Transparansi Blockchain",
-        kicker: "Laporan Khusus",
-        img: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2832&auto=format&fit=crop", // Placeholder or relevant image
-        read: "6 menit",
-        tags: ["Transparansi", "Privasi", "MEV"],
-        content: `
+  {
+    id: "paradoks-kaca",
+    title: "Paradoks Kaca: Sisi Gelap Transparansi Blockchain",
+    kicker: "Laporan Khusus",
+    img: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2832&auto=format&fit=crop", // Placeholder or relevant image
+    read: "6 menit",
+    tags: ["Transparansi", "Privasi", "MEV"],
+    content: `
       <p><em>Laporan Khusus: Memahami Sisi Lain Transparansi Blockchain dengan Bahasa Sederhana</em></p>
 
       <h3>Apa Itu "Paradoks Kaca"?</h3>
@@ -88,16 +88,16 @@ const articles = [
       
       <p class="muted"><em>(Artikel ini telah disederhanakan untuk pembaca umum.)</em></p>
     `
-    },
+  },
 
-    {
-        id: "panduan-kehalalan-crypto",
-        title: "Panduan Menilai Kehalalan Proyek Crypto: Akad, Riba, Gharar",
-        kicker: "Panduan Praktis",
-        img: "https://wp.coinvestasi.com/wp-content/uploads/2021/11/Tiga-Alasan-Crypto-Haram-Menurut-MUI-1024x576.jpg",
-        read: "8 menit",
-        tags: ["Fiqh Muamalah", "Spot Only", "No Lending"],
-        content: `
+  {
+    id: "panduan-kehalalan-crypto",
+    title: "Panduan Menilai Kehalalan Proyek Crypto: Akad, Riba, Gharar",
+    kicker: "Panduan Praktis",
+    img: "https://wp.coinvestasi.com/wp-content/uploads/2021/11/Tiga-Alasan-Crypto-Haram-Menurut-MUI-1024x576.jpg",
+    read: "8 menit",
+    tags: ["Fiqh Muamalah", "Spot Only", "No Lending"],
+    content: `
       <p>Dalam dunia cryptocurrency yang semakin berkembang, umat Muslim memerlukan panduan praktis untuk menilai kehalalan sebuah proyek crypto. Artikel ini akan membahas tiga pilar utama dalam penilaian syariah: Akad, Riba, dan Gharar.</p>
 
       <h3>1. Memahami Akad dalam Proyek Crypto</h3>
@@ -140,6 +140,6 @@ const articles = [
       <p>Menilai kehalalan proyek crypto memerlukan pemahaman mendalam tentang prinsip-prinsip muamalah dalam Islam. Tiga pilar utama—Akad, Riba, dan Gharar—harus dipertimbangkan secara komprehensif. Konsultasikan dengan ulama yang memahami teknologi blockchain untuk mendapatkan panduan yang lebih spesifik.</p>
       
       <p class="muted"><em>Disclaimer: Artikel ini bersifat edukatif dan bukan fatwa resmi. Selalu konsultasikan dengan ulama atau lembaga fatwa terpercaya untuk keputusan investasi Anda.</em></p>
-    `
-    }
+`
+  }
 ];
