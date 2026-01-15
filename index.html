@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privasi: Fondasi Keadilan Blockchain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Chosen Palette: Warm Neutral (Stone) background with Deep Teal/Slate accents -->
+</head>
+
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-xl serif text-teal-700">Privasi Digital</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                    <a href="#paradoks" class="hover:text-teal-600 transition-colors">Paradoks</a>
+                    <a href="#konsep" class="hover:text-teal-600 transition-colors">Bukan Kriminal</a>
+                    <a href="#solusi" class="hover:text-teal-600 transition-colors">Solusi ZK</a>
+                    <a href="#artikel" class="hover:text-teal-600 transition-colors">Wawasan</a>
+                    <a href="#filosofi" class="hover:text-teal-600 transition-colors">Filosofi</a>
+                </div>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-stone-500 hover:text-stone-900 focus:outline-none">
+                    <span class="text-2xl">≡</span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-50 border-b border-stone-200 p-4 space-y-2 shadow-lg">
+            <a href="#paradoks" class="block text-stone-600 hover:text-teal-600">Paradoks</a>
+            <a href="#konsep" class="block text-stone-600 hover:text-teal-600">Bukan Kriminal</a>
+            <a href="#solusi" class="block text-stone-600 hover:text-teal-600">Solusi ZK</a>
+            <a href="#artikel" class="block text-stone-600 hover:text-teal-600">Wawasan</a>
+            <a href="#filosofi" class="block text-stone-600 hover:text-teal-600">Filosofi</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold text-stone-900 mb-6 leading-tight">
+            Privasi Adalah <span class="text-teal-600">Martabat</span>,<br> Bukan Tempat Persembunyian.
+        </h1>
+        <p class="text-xl text-stone-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Dalam dunia blockchain, kita diajarkan bahwa "Transparansi adalah segalanya."
+            Namun, transparansi total tanpa privasi menciptakan kerentanan, bukan keadilan.
+            Mari kita telusuri mengapa privasi adalah syarat mutlak untuk sistem ekonomi yang manusiawi.
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="#paradoks"
+                class="px-6 py-3 bg-teal-600 text-white font-semibold rounded-lg shadow-md hover:bg-teal-700 transition-all transform hover:scale-105">
+                Mulai Eksplorasi
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 1: The Transparency Paradox -->
+    <section id="paradoks" class="py-16 bg-white border-y border-stone-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Paradoks Transparansi</h2>
+                <div class="text-stone-600 text-lg">
+                    <p class="mb-4">
+                        Sistem seperti Bitcoin dan Ethereum dibangun di atas "buku besar terbuka" (public ledger).
+                        Siapa pun bisa melihat saldo dan riwayat transaksi siapa pun. Meskipun terdengar jujur,
+                        konsep "Rumah Kaca" ini membawa risiko sosial dan ekonomi yang serius.
+                    </p>
+                    <button onclick="openArticle('paradoks-kaca')"
+                        class="text-teal-600 font-bold hover:text-teal-800 transition-colors flex items-center">
+                        📄 Baca Laporan Khusus: Sisi Gelap Transparansi <span class="ml-2">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Text / Interactive Control -->
+                <div class="space-y-6">
+                    <div class="bg-stone-50 p-6 rounded-xl border border-stone-200">
+                        <h3 class="font-bold text-lg mb-3">Pilih Model Sistem:</h3>
+                        <div class="flex space-x-2 mb-4">
+                            <button onclick="updateChart('transparent')" id="btn-trans"
+                                class="flex-1 py-2 px-4 rounded-lg bg-teal-100 text-teal-800 font-medium border border-teal-200 ring-2 ring-teal-500">
+                                Transparansi Total
+                            </button>
+                            <button onclick="updateChart('private')" id="btn-priv"
+                                class="flex-1 py-2 px-4 rounded-lg bg-white text-stone-600 font-medium border border-stone-200 hover:bg-stone-50">
+                                Privasi Terprogram
+                            </button>
+                        </div>
+                        <p id="chart-desc" class="text-sm text-stone-600 leading-relaxed">
+                            <span class="font-bold text-teal-700">Model Transparansi Total (cth. Ethereum Dasar):</span>
+                            Sangat mudah diaudit, tetapi nilai <span class="text-red-600">Keamanan Pribadi</span> dan
+                            <span class="text-red-600">Keadilan Ekonomi</span> rendah. Orang jahat bisa melihat saldo
+                            Anda (target perampokan) dan bot bisa mendahului transaksi Anda (MEV).
+                        </p>
+                    </div>
+
+                    <!-- Risk Scenario Simulator -->
+                    <div class="bg-red-50 p-5 rounded-xl border border-red-100">
+                        <h4 class="font-bold text-red-800 mb-2">Simulasi Risiko: "Beli Kopi"</h4>
+                        <p class="text-sm text-red-700 mb-3">Apa yang terjadi saat Anda membayar kopi dengan dompet
+                            transparan?</p>
+                        <div
+                            class="bg-white p-3 rounded border border-red-100 font-mono text-xs text-stone-500 shadow-inner">
+                            <p>> Kirim 0.002 ETH ke Kedai Kopi</p>
+                            <p class="text-red-600 font-bold mt-1 block transition-opacity duration-500"
+                                id="risk-output">
+                                ⚠ PERINGATAN: Barista melihat saldo Anda: 150 ETH ($400,000).<br>
+                                ⚠ PERINGATAN: Penguntit melacak lokasi Anda berdasarkan waktu transaksi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Container -->
+                <div
+                    class="flex flex-col justify-center items-center bg-stone-50 rounded-xl p-4 border border-stone-200">
+                    <h3 class="text-sm font-bold text-stone-400 uppercase tracking-widest mb-2">Analisis Metrik Sistem
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="privacyRadar"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Conceptual Definitions -->
+    <section id="konsep" class="py-16 bg-stone-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Privasi ≠ Anonimitas Kriminal</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto">
+                    Seringkali terjadi salah kaprah. Privasi adalah hak untuk menutup tirai di rumah Anda.
+                    Anonimitas total adalah menghapus alamat rumah Anda dari peta. Ada perbedaan batas yang tegas.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Card 1: Privacy -->
+                <div class="interactive-card bg-white p-8 rounded-xl shadow-sm border-t-4 border-teal-500">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">🛡️</span>
+                        <h3 class="text-xl font-bold text-stone-900">Privasi (Privacy)</h3>
+                    </div>
+                    <ul class="space-y-3 text-stone-600">
+                        <li class="flex items-start">
+                            <span class="text-teal-500 mr-2">✓</span>
+                            <span><strong>Definisi:</strong> Anda memilih apa yang ingin Anda bagikan, dan kepada
+                                siapa.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-teal-500 mr-2">✓</span>
+                            <span><strong>Konteks:</strong> Menutup pintu kamar mandi, merahasiakan PIN ATM, rekam medis
+                                tertutup.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-teal-500 mr-2">✓</span>
+                            <span><strong>Di Blockchain:</strong> Transaksi valid, tapi jumlah dan pengirim terenkripsi.
+                                Bisa diaudit dengan kunci khusus.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Anonymity -->
+                <div class="interactive-card bg-white p-8 rounded-xl shadow-sm border-t-4 border-stone-400">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">🎭</span>
+                        <h3 class="text-xl font-bold text-stone-900">Anonimitas (Anonymity)</h3>
+                    </div>
+                    <ul class="space-y-3 text-stone-600">
+                        <li class="flex items-start">
+                            <span class="text-stone-400 mr-2">•</span>
+                            <span><strong>Definisi:</strong> Tidak ada identitas yang melekat pada tindakan sama
+                                sekali.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-stone-400 mr-2">•</span>
+                            <span><strong>Konteks:</strong> Penjahat memakai topeng, uang tunai tanpa seri (tidak
+                                terlacak total).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-stone-400 mr-2">•</span>
+                            <span><strong>Risiko:</strong> Sulit untuk akuntabilitas hukum jika terjadi kejahatan
+                                berat.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: The Solution (ZKP) -->
+    <section id="solusi" class="py-16 bg-white border-y border-stone-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Solusi: Zero-Knowledge Proofs (ZKP)</h2>
+                <p class="text-stone-600 text-lg">
+                    Bagaimana cara membuktikan sesuatu itu benar, tanpa mengungkapkan datanya?
+                    Inilah keajaiban matematika Zero-Knowledge. Ini memungkinkan kita memverifikasi fakta (kebenaran)
+                    tanpa membocorkan informasi (privasi).
+                </p>
+            </div>
+
+            <!-- ZK Interactive Simulator -->
+            <div class="bg-stone-900 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10 font-mono text-4xl font-bold pointer-events-none">ZKP
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 items-center text-center">
+
+                    <!-- Step 1: Input -->
+                    <div class="space-y-4">
+                        <div class="text-stone-400 text-sm font-mono mb-2">1. DATA RAHASIA (PROVER)</div>
+                        <div class="bg-stone-800 p-4 rounded-lg border border-stone-700">
+                            <label class="block text-xs text-stone-400 mb-2">Masukkan Umur Anda:</label>
+                            <input type="number" id="zk-age-input" value="25"
+                                class="w-full bg-stone-900 border border-stone-600 rounded px-3 py-2 text-center text-teal-400 font-bold focus:outline-none focus:border-teal-500">
+                        </div>
+                        <p class="text-xs text-stone-500">Data ini TIDAK AKAN pernah dikirim ke jaringan.</p>
+                    </div>
+
+                    <!-- Step 2: The Magic Box (Function) -->
+                    <div class="relative">
+                        <!-- Arrow visual -->
+                        <div
+                            class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-stone-700 -z-10 transform -translate-y-1/2">
+                        </div>
+
+                        <div
+                            class="bg-stone-800 rounded-full w-32 h-32 mx-auto flex flex-col items-center justify-center border-4 border-teal-900 z-10 relative">
+                            <span class="text-2xl mb-1">📦</span>
+                            <span class="text-xs font-bold text-teal-500">ZK Circuit</span>
+                        </div>
+
+                        <button onclick="generateProof()"
+                            class="mt-4 px-4 py-2 bg-teal-600 hover:bg-teal-500 rounded-full text-sm font-bold transition-all shadow-lg hover:shadow-teal-900/50">
+                            Buat Bukti (Generate Proof)
+                        </button>
+                    </div>
+
+                    <!-- Step 3: Output -->
+                    <div class="space-y-4">
+                        <div class="text-stone-400 text-sm font-mono mb-2">2. HASIL PUBLIK (VERIFIER)</div>
+                        <div id="zk-result-box"
+                            class="bg-stone-800 p-4 rounded-lg border border-stone-700 min-h-[100px] flex items-center justify-center flex-col transition-colors duration-500">
+                            <span id="zk-status-icon" class="text-4xl mb-2 opacity-50">❓</span>
+                            <span id="zk-status-text" class="text-sm font-mono text-stone-400">Menunggu Bukti...</span>
+                        </div>
+                        <p class="text-xs text-stone-500">Blockchain hanya melihat: "Benar/Salah". Umur asli tetap
+                            rahasia.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Accountable Privacy Explain -->
+            <div class="mt-16 grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-stone-900 mb-3">Selective Disclosure & Kepatuhan</h3>
+                    <p class="text-stone-600 leading-relaxed mb-4">
+                        Privasi modern bukan "kotak hitam" total. Dengan teknologi seperti <strong>Viewing
+                            Keys</strong>, pengguna bisa memilih untuk membuka data tertentu kepada pihak tertentu
+                        (misal: auditor pajak atau regulator) tanpa membuka data ke seluruh dunia.
+                    </p>
+                    <div class="bg-teal-50 border-l-4 border-teal-500 p-4">
+                        <p class="text-sm text-teal-900 italic">
+                            "Saya bisa membuktikan saya membayar pajak, tanpa tetangga saya tahu berapa gaji saya."
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-200">
+                    <h4 class="font-bold text-stone-700 mb-4 border-b border-stone-200 pb-2">Panel Kontrol Privasi
+                        (Konsep)</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-stone-600 text-sm">Publik (Internet)</span>
+                            <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Terkunci 🔒</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-stone-600 text-sm">Auditor Pajak</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked disabled class="sr-only peer">
+                                <div
+                                    class="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-600">
+                                </div>
+                                <span class="ml-2 text-xs text-teal-700">Akses Diberikan</span>
+                            </label>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-stone-600 text-sm">Aplikasi Wallet</span>
+                            <span class="text-xs bg-teal-100 text-teal-800 px-2 py-1 rounded">Akses Penuh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Articles & Guides -->
+    <section id="artikel" class="py-16 bg-stone-50 border-t border-stone-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Wawasan & Panduan</h2>
+                <p class="text-stone-600">Artikel mendalam seputar teknologi privasi, keamanan, dan syariah.</p>
+            </div>
+
+            <div id="articles-grid" class="grid md:grid-cols-2 gap-8">
+                <!-- Data loaded from assets/js/data.js and rendered by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Philosophy & Moral Context -->
+    <section id="filosofi" class="py-16 bg-stone-900 text-stone-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4 serif">Privasi Sebagai Hak Moral</h2>
+                <p class="max-w-2xl mx-auto text-stone-400">
+                    Di luar teknis, privasi adalah tentang struktur kekuasaan.
+                    Siapa yang berhak melihat hidup Anda?
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div
+                    class="bg-stone-800 p-6 rounded-lg border border-stone-700 hover:border-teal-500 transition-colors">
+                    <h3 class="text-teal-400 font-bold mb-2">Martabat Manusia</h3>
+                    <p class="text-sm leading-relaxed">
+                        Manusia butuh ruang pribadi untuk berkembang, berpikir bebas, dan membuat kesalahan tanpa
+                        penghakiman abadi dari publik. Privasi melindungi otonomi diri.
+                    </p>
+                </div>
+                <div
+                    class="bg-stone-800 p-6 rounded-lg border border-stone-700 hover:border-teal-500 transition-colors">
+                    <h3 class="text-teal-400 font-bold mb-2">Keadilan Sosial</h3>
+                    <p class="text-sm leading-relaxed">
+                        Orang kaya bisa membayar perantara (bank offshore) untuk privasi. Orang miskin di blockchain
+                        transparan terekspos total. Privasi teknologi mendemokratisasi perlindungan ini.
+                    </p>
+                </div>
+                <div
+                    class="bg-stone-800 p-6 rounded-lg border border-stone-700 hover:border-teal-500 transition-colors">
+                    <h3 class="text-teal-400 font-bold mb-2">Amanah & Batas</h3>
+                    <p class="text-sm leading-relaxed">
+                        Pengawasan diperlukan untuk mencegah kejahatan, namun harus ada batasnya. Sistem "Accountable
+                        Privacy" menyeimbangkan kebutuhan pengawasan hukum dengan hak asasi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center border-t border-stone-800 pt-8">
+                <p class="italic text-stone-500 text-sm">
+                    "Arsitektur privasi adalah arsitektur kebebasan di era digital."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-500 py-8 text-center text-sm">
+        <p>&copy; 2024 Edukasi Privasi Blockchain. Dibuat untuk pemahaman konseptual.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/interactive.js"></script>
+</body>
+
+</html>
